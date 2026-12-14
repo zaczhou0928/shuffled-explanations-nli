@@ -1,0 +1,86 @@
+\section{Method}
+\label{sec:method}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}llp{9.6cm}@{}}
+\toprule
+ & Target after the label & Example (seed 0) \\
+\midrule
+\cA & nothing (label only) & -- \\
+\cB & teacher explanation, intact & If they are entering the building, they cannot be leaving the building at the same time. \\
+\cC & all words shuffled & at building cannot the they If be entering leaving the the are building, same time.\ they \\
+\cCl & shuffled inside 3-word windows & they are If entering building, the cannot they be the leaving building at same the time. \\
+\cCc & 3-word chunks reordered & leaving the building time.\ at the same If they are they cannot be entering the building, \\
+\cD & another example's explanation & The football player is not necessarily a guy. The football player is not chasing a basketball. \\
+\cE & content words only & entering building leaving building time \\
+\cF & function words only & If they are the they cannot be the at the same \\
+\bottomrule
+\end{tabular}
+\caption{The eight training targets, for the pair \emph{``A group of people entering a building.''} /
+\emph{``a groups of people are leaving the building''} (contradiction). All conditions share the same
+inputs and labels; only the text after the label differs.}
+\label{tab:conditions}
+\end{table*}
+
+\subsection{Training format and loss}
+\label{sec:loss}
+
+Every training example is one sequence,
+\begin{quote}
+\small\ttfamily
+Premise: $p$\textbackslash n Hypothesis: $h$\textbackslash n Answer: $y$ \textbackslash n Explanation: $e$ <eos>
+\end{quote}
+where $y$ is one of \emph{entailment}, \emph{neutral}, \emph{contradiction} and the explanation part is
+present in every condition except \cA. The label always comes first. At test time we read only
+the model's distribution over the three label words at the position after ``Answer:'', so no
+explanation is generated or read when a prediction is made. An explanation can change a prediction
+only through its effect on the weights during training, which is the setting in which
+\citet{wadhwa2024mysteries} found shuffling to be harmless.
+
+The loss has two terms, following the multi-task objective of \citet{hsieh2023distilling}:
+\begin{equation}
+\mathcal{L} = \mathcal{L}_{\text{label}} + \lambda\,\mathcal{L}_{\text{expl}}, \qquad \lambda = 1,
+\end{equation}
+where $\mathcal{L}_{\text{label}}$ is the mean cross-entropy over the label tokens and
+$\mathcal{L}_{\text{expl}}$ is the mean cross-entropy over the explanation tokens (including the
+``Explanation:'' prefix and the end-of-sequence token). We normalize the two segments separately
+instead of averaging over all target tokens because an explanation is roughly ten times longer than a
+label: with a single average the label would receive a much smaller share of the gradient in \cB{}
+than in \cA, and a difference between conditions could be an effect of loss weighting. With separate
+terms the label objective is identical in all eight conditions.
+
+\subsection{Explanation conditions}
+\label{sec:conditions}
+
+Table~\ref{tab:conditions} lists the eight targets. \cA{} and \cB{} are the usual baseline and the
+usual explanation-augmented student. Each of the other six removes one property of the explanation.
+
+\paragraph{Order (\cC, \cCl, \cCc).}
+\cC{} permutes all whitespace-separated words, as in \citet{wadhwa2024mysteries}. A fully shuffled
+sentence is unintelligible, so a failure of \cC{} could reflect noise and not a need for order. We
+therefore add two partial shuffles of the same words. \cCl{} splits the explanation into consecutive
+three-word windows and shuffles inside each window: every word stays within two positions of where it
+was, so the overall progression of the argument survives while local syntax is broken. \cCc{} keeps
+each three-word chunk intact and reorders the chunks, so local phrases survive while the global order
+is broken. On average \cCl{} keeps only 17\% of adjacent word pairs while moving each word by one
+position, and \cCc{} keeps 77\% while moving words as far as a full shuffle
+(Table~\ref{tab:perturb}, Appendix~\ref{app:details}). All shuffles are resampled until the result
+differs from the original.
+
+\paragraph{Relevance (\cD).}
+\cD{} replaces the explanation with a fluent explanation written for a different training example that
+has the same label, a different premise, and the closest available length. It keeps grammar, style and the label-specific template but removes any
+connection to the input, as in the control of \citet{ludan2023explanation} and
+\citet{martinelli2026audit}.
+
+\paragraph{Components (\cE, \cF).}
+\cE{} keeps only open-class (content) words in their original order and \cF{} keeps only closed-class
+(function) words, using a fixed list of 196 function words that includes negation. The two targets
+partition the explanation. \cE{} tests whether the content words alone carry the benefit, as the
+finding that a few key tokens suffice would suggest \citep{wadhwa2024mysteries}. \cF{} keeps the
+skeleton (``The \ldots{} is not \ldots'') that is strongly tied to the label in NLI explanations
+\citep{camburu2018esnli} but nearly independent of the input.
+
+Perturbations are drawn once per run from the run's seed and stay fixed for all epochs.

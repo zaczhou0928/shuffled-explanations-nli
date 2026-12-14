@@ -1,0 +1,8 @@
+transformers==4.46.3
+tokenizers==0.20.3
+accelerate==1.1.1
+datasets==3.6.0
+sentencepiece==0.2.1
+tensorboardX==2.6.5
+huggingface-hub==0.36.2
+numpy==2.4.6

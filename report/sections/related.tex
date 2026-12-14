@@ -1,0 +1,44 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Learning from explanations.}
+Training a model to produce a free-text explanation along with its answer is an established way to use
+explanation data \citep{camburu2018esnli,narang2020wt5,kumar2020nile,wiegreffe2021teach}, and
+\citet{hase2022when} analyze when such data can help at all. \citet{hsieh2023distilling} turned the
+approach into a distillation method: a large teacher writes rationales, and a small student is trained
+with a multi-task loss to predict the label and to generate the rationale. With a T5-Base student on
+the full e-SNLI training set they report 89.5\% accuracy with PaLM rationales against 88.4\% for
+standard fine-tuning, and larger gains with less data. We use their PaLM rationales and the same form
+of loss.
+
+\paragraph{What in the explanation matters.}
+\citet{wadhwa2024mysteries} studied this question for distillation into GPT-2, Phi-1.5 and Gemma-2B on
+three commonsense question-answering datasets. Placing the rationale after the label worked better than
+placing it before; in that position, shuffling the rationale's tokens left accuracy almost unchanged,
+and appending only the fifteen most important tokens matched the full rationale. Ablations of
+chain-of-thought \emph{prompting} likewise find that much of the benefit survives corrupted reasoning
+in the demonstrations \citep{madaan2022text,wang2023towards,min2022rethinking}. We ask whether
+the distillation result holds for NLI and on challenge sets, and which intermediate degrees of disorder
+matter.
+
+\paragraph{Explanations and robustness in NLI.}
+\citet{ludan2023explanation} fine-tune models to generate an explanation before the label and show that
+this reduces reliance on a spurious cue planted in the training set, on e-SNLI among other datasets. As
+a control they give each example an explanation from another example with the same label, which still
+yields about a quarter of the benefit. \citet{martinelli2026audit} use a similar mismatched-rationale
+control in medical question answering and find that it is clearly worse than the example's own
+rationale. Our condition \cD{} is this control. \citet{stacey2022supervising} instead use e-SNLI
+explanations to supervise BERT's attention toward the words that the explanation mentions, which
+improves SNLI-hard by 0.8 points and HANS by 1.6. None of these studies varies the
+word order of a generated explanation or evaluates naturally occurring shortcuts by heuristic.
+
+\paragraph{NLI shortcuts and challenge sets.}
+SNLI can be solved to a surprising degree from the hypothesis alone
+\citep{gururangan2018annotation,poliak2018hypothesis}, which motivated SNLI-hard. Breaking NLI
+\citep{glockner2018breaking} tests single-word substitutions, and HANS \citep{mccoy2019right} tests
+whether a model assumes that a hypothesis built from the premise's words is entailed: BERT fine-tuned on
+MNLI scores at least 95\% on entailed HANS pairs and at most 16\% on non-entailed ones. HANS results
+also vary across random seeds \citep{mccoy2020berts} and improve with debiasing methods at some cost in
+distribution \citep{utama2020mind}. A separate line of work shows that NLI models are often
+insensitive to the word order of their \emph{input} \citep{sinha2021unnatural,pham2021order}; we borrow
+this as a probe of what our students have learned.

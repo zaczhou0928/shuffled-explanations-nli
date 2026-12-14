@@ -1,0 +1,57 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Do shuffled explanations still help?}
+On SNLI and SNLI-hard nothing helps, so the question does not arise. On Breaking NLI, which tests word
+knowledge, shuffled explanations score at least as high as intact ones (higher in nine of ten seeds),
+in line with \citet{wadhwa2024mysteries}, although a gain over no explanation was not confirmed. On
+the one HANS heuristic where entailed and non-entailed pairs differ only in the arrangement of the
+same words, a shuffled explanation leaves the student slightly worse than no explanation, and the
+intact one does no harm. Shuffling removes nothing that ordinary test sets measure, but it adds a bias
+that an order-sensitive test reveals.
+
+\paragraph{A student reads the way it writes.}
+Each student loses the preference for the kind of order that its target violates
+(Table~\ref{tab:nll}), and the students that lose the preference for local order in what they write
+are the ones that become less sensitive to order in what they read (Figure~\ref{fig:mechanism}).
+Inputs, labels and the label loss are the same in all conditions, so this can only come from the
+auxiliary target. The same low-rank update serves every position of the sequence, so learning to
+predict text in which adjacent words do not form phrases plausibly weakens the model's use of local
+syntactic context everywhere, including in the premise and hypothesis. The regime
+comparison in \S\ref{sec:lowdata} qualifies this account: the transfer from writing to reading is
+gradual and lags behind learning the target, and early in training a shuffled target is harmless. We
+did not test the account on internal representations; it is an inference from behavior.
+
+\paragraph{Why no in-distribution gain?}
+\citet{hsieh2023distilling} report a gain of about one point from the same PaLM explanations on e-SNLI,
+and \citet{wadhwa2024mysteries} report several points on question answering. Our setting differs in
+ways that could each matter: a pretrained decoder that already reaches 87.7\% from 6,000 examples,
+low-rank instead of full fine-tuning, a single label-first sequence instead of separate task prefixes,
+and a loss that keeps the label term fixed. In our rerun of their T5 recipe (Appendix~\ref{app:t5})
+intact rationales scored 1.7 points above the answer-only baseline, which suggests that the missing
+gain here comes from our student and training regime and not from the explanations. In that run the
+shuffled rationales did not show the gain (0.1 points); with one seed and a different training format
+we take this as a pointer for future work. Less data did not produce a gain
+(\S\ref{sec:lowdata}), but the loss did matter: with more weight on the explanation, the student gave
+up SNLI-hard accuracy for better HANS and Breaking NLI scores in the three seeds we ran. One reading is
+that a strong pretrained student no longer needs the explanation to fit SNLI, so the auxiliary task
+can only change \emph{what else} it learns. Varying these factors one at a time, together with the
+weight $\lambda$, is the natural next step.
+
+\paragraph{Limitations.}
+We study one student, one teacher and one dataset, and \S\ref{sec:lowdata} shows that even in this
+setting the effects change with the amount of training. The challenge-set effects are small relative to seed-to-seed variation, which
+is large on Breaking NLI and on the HANS non-entailed accuracies. Five to ten seeds still give wide
+intervals, and conditions \cCl, \cCc, \cD, \cE{} and \cF{} were not replicated. The shuffles
+operate on whitespace words with a fixed window of three, and the content/function split uses a word
+list instead of a tagger. HANS is templated and differs from SNLI in genre.
+
+\section{Conclusion}
+
+We asked whether shuffled teacher explanations work as well as intact ones on NLI challenge sets. For a small decoder fine-tuned on e-SNLI, explanations placed after the label did
+not improve in-distribution accuracy, but their form left measurable traces: locally
+scrambled explanations made the student less sensitive to word order in its input and slightly worse on
+the HANS heuristic that requires it, while chunk-level reordering did so far less and an unrelated
+fluent explanation did nothing. These effects appeared only with enough training. In this setting an
+explanation target acts as an auxiliary text whose properties the student gradually absorbs, which
+in-distribution accuracy alone does not show.

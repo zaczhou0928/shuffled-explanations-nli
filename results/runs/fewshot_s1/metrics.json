@@ -1,0 +1,23 @@
+{
+ "cond": "fewshot",
+ "seed": 1,
+ "lr": 0.0001,
+ "epochs": 3,
+ "bs": 32,
+ "n_train": 6000,
+ "lam": 1.0,
+ "rank": 16,
+ "hyp_only": false,
+ "loss_mode": "segment",
+ "model": "Qwen/Qwen3-0.6B-Base",
+ "acc": {
+  "snli_dev": 0.6775,
+  "snli_test": 0.6774,
+  "snli_hard": 0.6375,
+  "breaking_nli": 0.9694,
+  "hans": 0.6123
+ },
+ "eval_seconds": 511.1,
+ "peak_gpu_gb": 3.51,
+ "peak_gpu_reserved_gb": 11.28
+}

@@ -1,0 +1,59 @@
+\section{Introduction}
+\label{sec:intro}
+
+A common way to improve a small language model is to train it on a larger teacher's explanation along
+with each answer \citep{hsieh2023distilling}. What the student takes from the explanation is less
+clear. \citet{wadhwa2024mysteries} placed the explanation after the answer, so that it is never read at
+test time, and found on three question-answering datasets that shuffling its tokens kept almost all of
+the benefit, and that a handful of key tokens was enough. The student seems to gain from producing the
+right words, not from the reasoning that links them.
+
+Those results come from ordinary test sets, on which the right words are often sufficient. Natural
+language inference (NLI) has test sets that were built so that they are not. On HANS
+\citep{mccoy2019right}, \emph{``The doctor advised the president''} and \emph{``The president advised
+the doctor''} share every word and differ in label; on Breaking NLI \citep{glockner2018breaking} one
+substituted word decides the label; SNLI-hard \citep{gururangan2018annotation} removes the pairs that
+can be solved from the hypothesis alone. If a student trained on shuffled explanations has learned
+words without structure, these are the sets on which that should show. We therefore ask: \emph{do
+shuffled teacher explanations still help where word-level shortcuts stop working?}
+
+We fine-tune Qwen3-0.6B-Base with LoRA on 6,000 e-SNLI pairs under eight training targets that share
+inputs, labels and the label loss and differ only in the text that follows the label
+(Table~\ref{tab:conditions}): nothing; the teacher's explanation; three shuffles of it, from a full
+permutation to two partial ones that break either local or global order; another example's
+explanation; and its content words or function words alone. Each target removes one property of the
+explanation, so we can ask which kind of order matters and which components, and not only whether
+order matters. We evaluate on SNLI test, SNLI-hard, Breaking NLI and HANS, with HANS broken down by
+heuristic, and we probe each student's sensitivity to the word order of its input. As a reference
+point we also rerun the original T5 recipe of \citet{hsieh2023distilling} with intact and shuffled
+rationales (Appendix~\ref{app:t5}).\footnote{Code and results:
+\url{https://github.com/zaczhou0928/shuffled-explanations-nli}}
+
+Our main findings are the following.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \textbf{In distribution, the target makes no difference.} All eight conditions score
+87.4--87.7\% on SNLI test and 77.1--77.4\% on SNLI-hard, so shuffling is harmless only because the
+intact explanation gives no benefit to lose (\S\ref{sec:indist}).
+\item \textbf{Shuffling changes how the student reads.} Students trained on scrambled explanations
+react less when the hypothesis is shuffled at test time, and they lose about one AUC point on the HANS
+lexical-overlap heuristic, the one heuristic whose labels depend on word order, mostly on passive
+sentences (\S\ref{sec:order}, \S\ref{sec:hans}).
+\item \textbf{Local order is what matters.} Shuffling inside three-word windows, which moves each
+word by about one position, has the same effects as a full shuffle. Reordering intact three-word
+chunks changes input-order sensitivity a fifth as much and leaves passives unaffected.
+\item \textbf{Content and relevance.} The explanation's content words alone give the highest Breaking
+NLI score and the lowest HANS score of all conditions, and a fluent explanation borrowed from another
+example has no detectable effect (\S\ref{sec:components}).
+\item \textbf{The effects replicate but need training.} We wrote down four effects as predictions
+before running five new seeds. The input-order effect held in all ten seeds and the two HANS effects
+replicated in size and direction; a Breaking NLI advantage of shuffled explanations over no
+explanation did not (\S\ref{sec:replication}). After only 96 updates on a sixth of the data, none of
+the order effects is present (\S\ref{sec:lowdata}).
+\end{itemize}
+
+The challenge-set effects are small, one to four points, but they point to a simple account: \emph{a student comes to read the way it is trained to write.} Each
+student loses its preference for the kind of word order that its target violates, and across
+conditions this loss tracks the drop in input-order sensitivity (rank correlation 0.90;
+\S\ref{sec:generation}). The auxiliary target does not add reasoning that the label-only student
+lacks, but its form carries over into how the student processes its input.

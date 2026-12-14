@@ -1,0 +1,281 @@
+\section{Results}
+\label{sec:results}
+
+\begin{table*}[t]
+\centering
+\small
+\input{tables/main}
+\caption{Accuracy (\%) and HANS AUC, mean $\pm$ standard deviation over five seeds (three for the
+baselines above the line; the zero-shot model is deterministic). ``B-NLI E/C rec.''\ is the mean of
+entailment and contradiction recall on Breaking NLI. A constant prediction scores 87.4 on Breaking NLI
+accuracy and 50 on the other challenge-set columns.}
+\label{tab:main}
+\end{table*}
+
+\subsection{In distribution, no explanation helps}
+\label{sec:indist}
+
+Table~\ref{tab:main} gives the main results. On SNLI test the eight conditions span 87.4--87.7\%, and on
+SNLI-hard 77.1--77.4\%. No condition differs from \cA{} by more than 0.22 points on SNLI test or 0.33 on
+SNLI-hard, and every interval for a difference from \cA{} includes zero (Figure~\ref{fig:vsA} in
+Appendix~\ref{app:order}). The same
+holds on the overlap-conflicting subset of SNLI test (Appendix~\ref{app:strata}), where the largest
+difference from \cA{} is 0.36 points. The intact teacher explanation brings no measurable benefit in
+distribution, so a shuffle has nothing to take away.
+
+\paragraph{Baselines and reference points.}
+The rows above the line in Table~\ref{tab:main} put these numbers in context. The untuned model scores
+41.8\% zero-shot and about 65\% with six in-context demonstrations (62--68\% over three draws), so
+fine-tuning on 6,000 pairs accounts for most of the accuracy of \cA. Breaking NLI is the exception: the
+six-shot model's E/C recall (91.9\%, varying widely across draws) is above that of every fine-tuned
+student, so the word knowledge this set tests is already in the pretrained model. A hypothesis-only
+version of \cA{} reaches 63.1\% on SNLI test and 29.2\% on SNLI-hard, so the annotation artifacts of
+\citet{gururangan2018annotation} can be learned from our 6,000 pairs, and the full models' 77.4\% on
+SNLI-hard reflects use of the premise. From the literature, T5-Base fine-tuned on all 549k e-SNLI pairs reaches 88.4\% on the e-SNLI test set
+\citep{hsieh2023distilling}, and BERT trained on all of SNLI reaches 89.8\% on SNLI test, 79.4\% on
+SNLI-hard and 56.8\% on HANS \citep{stacey2022supervising}. With about 1\% of the training data, \cA{}
+is within about two points of these on both SNLI sets and above the BERT baseline on HANS (64.8\%), so
+the explanation conditions are compared against a competitive baseline. Our own rerun of the T5 recipe
+(one seed; Appendix~\ref{app:t5}) gives 87.8\% for the answer-only baseline, 89.5\% with intact
+rationales and 87.9\% with token-shuffled rationales, so \cA{} is level with an answer-only T5 that saw
+eleven times more data.
+
+\subsection{On challenge sets, the form of the target matters}
+\label{sec:challenge}
+
+\paragraph{HANS.}
+HANS accuracy separates only one condition from the baseline, the content-word target \cE{} ($-1.9$
+points $[-2.8, -0.9]$). For the others it moves with each run's overall tendency to predict entailment,
+and its standard deviation across seeds (0.7--1.6 points) is larger than any difference from \cA. The
+threshold-free AUC is more stable. The intact explanation raises it by 0.85 points over \cA{}
+($[0.58, 1.12]$, higher in all five seeds), and the fully shuffled one by 0.40 $[0.07, 0.73]$. The
+borrowed explanation \cD{} does not ($-0.45$ $[-1.5, 0.6]$), and the content-word target \cE{} lowers
+it by 1.62 $[-2.42, -0.81]$, the largest effect of any condition on HANS.
+
+\paragraph{Breaking NLI.}
+Seed-to-seed variation is large here (the standard deviation of \cA{} is 3.9 points of E/C recall), but
+the direction is consistent: every target that contains the example's own content words scores above
+\cA{} (\cB{} $+1.0$, \cCc{} $+1.9$, \cCl{} $+2.3$, \cC{} $+2.4$, \cE{} $+3.9$), and the two that do not
+score no better (\cF{} $+0.2$, \cD{} $-1.3$). Only the intervals for \cC{} $[0.6, 4.1]$ and \cCc{}
+$[0.2, 3.5]$ exclude zero. The intact explanation is not the best of these: \cC{} is 1.4 points above
+\cB{} $[0.4, 2.4]$. Breaking NLI rewards knowing how two words relate, and the targets rank roughly by
+how directly they make the student produce the relevant words. Given the noise we regard this ranking
+as a trend; \S\ref{sec:replication} tests part of it on new seeds.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/seeds.pdf}
+\caption{The three measures on which conditions separate, with every seed shown as a point and the
+mean as a bar. The dashed line is the mean of \cA.}
+\label{fig:seeds}
+\end{figure*}
+
+\subsection{Order: local word order is what matters}
+\label{sec:order}
+
+Table~\ref{tab:probe} and the left panel of Figure~\ref{fig:seeds} show the clearest effect in the
+study. When the hypothesis words are shuffled at test time, the baseline changes 20.6\% of its
+predictions and the student trained on intact explanations 20.7\%. The student trained on fully
+shuffled explanations changes only 16.6\% ($-4.0$ points against \cA{}, $[-5.9, -2.2]$; lower in all
+five seeds), and it keeps 78.1\% accuracy on shuffled hypotheses against 75.3\% for \cA. Writing
+scrambled text after the answer made the student read its input more like a bag of words, even though
+the input format was the same in every condition.
+
+The two partial shuffles show which kind of disorder is responsible. \cCl{} moves each word by one
+position on average but breaks 83\% of adjacent word pairs; it lowers the flip
+rate by 3.7 points $[-5.0, -2.4]$, almost as much as the full shuffle. \cCc{} moves words as far as the
+full shuffle does but keeps 77\% of adjacent pairs; it lowers the flip rate by only 0.8 points
+$[-1.1, -0.4]$. What matters is whether neighboring words still form phrases, not whether the argument
+is presented in its original order. The component targets fit this reading: \cE{} and \cF, which are
+ordered but are not sentences, each lower the flip rate by about 1.9 points, while \cD, which is fluent
+but unrelated to the input, leaves it unchanged ($+0.3$).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\input{tables/probe_small}
+\caption{Input-order probe on SNLI test: accuracy on the original pairs and on pairs with shuffled
+hypothesis words, and the share of predictions that the shuffle changes (mean $\pm$ s.d., five seeds).}
+\label{tab:probe}
+\end{table}
+
+\subsection{Order matters for the lexical-overlap heuristic}
+\label{sec:hans}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\input{tables/hans}
+\caption{HANS by heuristic: accuracy on non-entailed pairs and AUC for separating entailed from
+non-entailed pairs (mean $\pm$ s.d., five seeds). The last column is accuracy on entailed pairs across
+all three heuristics.}
+\label{tab:hans}
+\end{table*}
+
+Table~\ref{tab:hans} breaks HANS down by heuristic. All students are far better on lexical overlap
+(62--68\% of non-entailed pairs correct, AUC 83--85) than on subsequence and constituent (12--21\%
+correct), where they mostly predict entailment. The subject--object swap subcase, on which BERT scores
+0\% \citep{mccoy2019right}, is solved almost perfectly by every condition (96--99\%;
+Appendix~\ref{app:subcases}), so the student is sensitive to the word order of its input from the start.
+
+Lexical overlap is the heuristic for which the label depends on that sensitivity: premise and hypothesis
+contain the same words, and only their arrangement tells entailed from non-entailed. It is also the one
+heuristic on which the order of the \emph{explanation} matters (middle panel of
+Figure~\ref{fig:seeds}). \cB{} is level with \cA{} ($-0.06$ AUC points), whereas \cC{} is 1.07 below
+$[-1.42, -0.72]$ and \cCl{} 1.57 below $[-2.97, -0.16]$, each lower in all five seeds; \cCc{} is in
+between ($-0.75$, $[-1.6, 0.1]$) and \cE{} is lowest ($-2.20$, $[-3.2, -1.2]$). The order effect, \cB{}
+minus \cC, is $+1.01$ points on lexical overlap $[0.34, 1.68]$ but $-0.52$ $[-2.5, 1.4]$ on subsequence
+and $+0.49$ $[-0.4, 1.4]$ on constituent.
+
+For the two shuffles that break local order, the loss is concentrated in one subcase, entailed passives
+(\emph{``The authors were supported by the tourist''} entails \emph{``The tourist supported the
+authors''}): accuracy is 70\% for \cA, 72\% for \cB{} and 70\% for \cCc, but 59\% for \cC{} and 60\% for
+\cCl{} (Appendix~\ref{app:subcases}). Single subcases are noisy (\cC{} is below \cA{} in four of five
+seeds, $-10.4$ points $[-22.3, 1.4]$), but the gap is similar on the replication seeds of
+\S\ref{sec:replication} ($-13.2$) and is $-11.8$ points $[-19.3, -4.4]$ over all ten. Recognizing that
+a passive and an active sentence describe the same event requires reading word order through syntax,
+and this is what the locally scrambled targets weakened.
+
+Order does not matter on naturally occurring overlap. On the overlap-conflicting SNLI test pairs, where
+the shortcut ``high overlap means entailment'' gives the wrong label, \cB{} minus \cC{} is $-0.05$
+points $[-0.2, 0.1]$. These hypotheses share words with the premise but are not rearrangements of it,
+so a model can label them from the words alone. Order thus matters on bias-prone examples only when
+nothing but word order can defeat the shortcut; high word overlap alone is not enough.
+
+The gain of the intact explanation on HANS comes from the subsequence heuristic ($+2.6$ AUC points
+over \cA{}, $[1.0, 4.2]$) and does not depend on order: \cC{} ($+3.1$), \cCl{} ($+2.5$) and \cF{}
+($+2.0$) show it too, while \cCc, \cD{} and \cE{} do not. We have no explanation for this pattern, and
+the subsequence AUC varies by two to three points across seeds, so we do not interpret it further.
+
+\subsection{Relevance and components}
+\label{sec:components}
+
+\paragraph{The explanation has to be about the example.}
+\cD{} is the only target that is fluent and label-consistent but unrelated to the input, and
+it is the only one with no detectable effect on anything: every difference from \cA{} in
+Figure~\ref{fig:vsA} (Appendix~\ref{app:order}) has an interval that includes zero, and \cB{} exceeds it by 1.3 points of HANS AUC
+$[0.3, 2.3]$. This matches \citet{martinelli2026audit} and is stronger than the partial benefit that
+\citet{ludan2023explanation} found for the same control when a planted cue was present.
+
+\paragraph{Content words and function words do different things.}
+The content-word target \cE{} has the largest effects in both directions: the highest Breaking NLI
+recall ($+3.9$ points over \cA) and the lowest HANS AUC ($-1.6$), with losses on lexical overlap
+($-2.2$) and constituent ($-2.5$, $[-5.0, 0.0]$). It is the target that most resembles the
+``key tokens'' that sufficed in \citet{wadhwa2024mysteries}, and on a word-knowledge test it is indeed
+at least as good as the full explanation. On HANS it is 2.5 AUC points worse than the full explanation
+$[1.6, 3.4]$. The function-word target \cF{} stays close to \cA{} on both.
+
+\subsection{What the students learned to write}
+\label{sec:generation}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/expl_nll}
+\caption{Mean loss (nats per token) that each student assigns to 1,000 held-out teacher explanations
+in five forms: intact, shuffled within three-word windows, with chunks reordered, fully shuffled, and
+borrowed from another example with the same label. Mean of seeds 0--2; the standard deviation is at
+most 0.1 for the explanation students and 0.3 for \cA.}
+\label{tab:nll}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\columnwidth]{figs/mechanism.pdf}
+\caption{Order preference in writing (extra loss on a locally shuffled explanation,
+Table~\ref{tab:nll}) against order sensitivity in reading (flip rate, Table~\ref{tab:probe}), for
+seeds 0--2 of each condition.}
+\label{fig:mechanism}
+\end{figure}
+
+When asked to continue after the label, each student writes the kind of text it was trained on
+(examples in Appendix~\ref{app:generations}). To measure this, we score 1,000 teacher explanations for SNLI dev
+pairs, none seen in training, under each student, in intact and perturbed form
+(Table~\ref{tab:nll}).
+
+The untuned model strongly prefers intact text (1.0 nats per token against 6.3 for a full shuffle),
+and training on intact explanations sharpens this (0.4 against 8.8). Each shuffle student has lost the
+preference that its target violates. \cC{} is nearly indifferent to order (1.8 intact, 2.5 shuffled):
+it has learned which words an explanation contains but not how they are arranged, and it fits intact
+explanations no better than the label-only student (1.6). \cCl{} gives intact and locally shuffled
+text the same loss (1.5 and 1.6) but still penalizes reordered chunks (3.5); \cCc{} is the mirror image
+(0.9 intact, 1.2 chunk-reordered, 4.6 locally shuffled). \cD{} is the only student that finds another
+example's explanation likely (2.1 against 3.5 or more for every other model), so it learned the style
+without the content.
+
+Figure~\ref{fig:mechanism} relates this to the input-order probe. The two students with no remaining
+preference for local order in what they write (\cC{} and \cCl) are the two whose predictions became
+less sensitive to a shuffled hypothesis, while \cCc, which keeps most of that preference, stays close
+to the baseline, and \cE{} lies in between. Across the eight conditions the rank correlation between the
+two quantities is 0.90 (0.83 across the 24 individual runs). A correlation over eight conditions does
+not establish a causal path, but it is the pattern we would expect if what the student learns about
+word order while writing explanations is shared with how it reads its input.
+
+\subsection{Replication on new seeds}
+\label{sec:replication}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/replication}
+\caption{Replication of four effects that were written down as predictions after seeds 0--4 and before
+seeds 5--9 were run. Each cell gives the mean within-seed difference in points, its 95\% interval, and
+the number of seeds in the predicted direction (sign in parentheses). ``lex.''\ is the lexical-overlap
+heuristic.}
+\label{tab:replication}
+\end{table*}
+
+The sections above compare seven conditions with the baseline on many metrics, so some intervals that
+exclude zero are expected by chance. Before running further seeds we therefore wrote down four of the
+effects seen in seeds 0--4 as directional predictions (the dated file is included with our code) and
+then trained \cA, \cB{} and \cC{} with five new seeds (Table~\ref{tab:replication}).
+
+\textbf{H1}, the input-order effect, replicates fully: on the new seeds the shuffled-explanation student
+changes 4.6 points fewer predictions than the baseline $[-6.0, -3.1]$, and the effect has the predicted
+sign in all ten seeds. \textbf{H2} and \textbf{H3}, the two HANS effects, replicate in size and
+direction, and 14 of the 15 seed-level differences have the predicted sign. On the five new seeds alone each of these intervals
+includes zero; pooled over ten seeds all three exclude it. \textbf{H4} does not replicate: the
+Breaking NLI advantage of \cC{} over \cA{} is $+0.7$ points on the new seeds $[-2.6, 4.0]$, and the
+pooled interval includes zero. What remains on Breaking NLI is the ordering of the two explanation
+conditions: \cC{} is above \cB{} in nine of ten seeds (pooled $1.5$ points, $[0.3, 2.7]$). With ten
+seeds the differences on SNLI test and SNLI-hard among \cA, \cB{} and \cC{} remain below 0.15 points.
+We therefore treat the input-order effect as established for this setting, the HANS effects as likely,
+and any Breaking NLI gain over the label-only baseline as unconfirmed.
+
+\subsection{The effects depend on the training regime}
+\label{sec:lowdata}
+
+Everything above comes from one regime: 6,000 examples and three epochs. We repeated \cA, \cB{} and
+\cC{} in two others: a 999-example subset trained for three epochs (96 updates, five seeds), and the
+same subset trained for 18 epochs (576 updates, three seeds), which separates the amount of data from
+the amount of training. Appendix~\ref{app:regimes} gives the full comparison.
+
+Less data brings no in-distribution gain, although \citet{hsieh2023distilling} report their largest
+gains with little data: with a sixth of the data, \cB{} is level with \cA{} (86.2\% against 86.3\% on
+SNLI test), and with 18 epochs \cC{} falls 1.1 points below \cA{} $[-2.0, -0.2]$.
+
+The order effects appear only with enough training. After 96 updates none of them is present: the flip
+rate of \cC{} equals the baseline's ($+0.4$ $[-2.6, 3.4]$), every condition solves at least 98\% of
+the entailed passives, and \cB{} minus \cC{} on lexical overlap has the opposite sign ($-1.1$
+$[-1.8, -0.3]$). At this stage \cC{} is even the best condition on HANS, 2.3 AUC points above \cA{}
+$[1.7, 3.0]$. After 576 updates on the same examples, part of the main pattern returns: \cB{} minus
+\cC{} on lexical overlap is $+3.5$ points $[1.5, 5.6]$, and \cC{} solves 79\% of the entailed passives
+against 97\% for \cA, lower in all three seeds though with a wide interval. Yet after 96 updates
+\cC{} already fits held-out shuffled explanations well (3.1 nats per token, against 6.3 for the untuned
+model and 2.5 at the end of the main runs). The loss of order sensitivity in reading therefore comes
+later than the ability to write scrambled text. These comparisons rest on five and three seeds, and we
+did not predict the early advantage of \cC, so we regard this account as a hypothesis.
+
+\paragraph{Loss weighting.}
+Our loss gives the label term the same weight in every condition (\S\ref{sec:loss}). With the more
+common average over all target tokens, in which the label is a small fraction of the loss, the
+intact-explanation student behaves differently (three seeds; Table~\ref{tab:tokloss} in
+Appendix~\ref{app:regimes}). Compared with \cB{} under our loss, it is 0.9 points lower on SNLI-hard
+$[-1.3, -0.6]$, 1.0 higher in HANS AUC $[0.5, 1.6]$ and 4.4 higher in Breaking NLI recall
+$[0.1, 8.7]$. In these three seeds, giving the explanation more weight trades in-distribution
+accuracy for challenge-set performance, so the effect of an explanation depends on how much of the
+objective it occupies.

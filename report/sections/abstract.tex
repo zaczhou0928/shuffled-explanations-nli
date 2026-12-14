@@ -1,0 +1,19 @@
+\begin{abstract}
+Small models are often trained to generate a teacher's explanation after their answer, and prior work on
+question answering found that such explanations can be shuffled without losing their benefit. We ask
+whether this holds for natural language inference, where challenge sets penalize models that ignore
+sentence structure. We fine-tune Qwen3-0.6B-Base with LoRA on 6,000 e-SNLI pairs under eight training
+targets that differ only in the text after the label: nothing, the teacher's explanation, three
+shuffles of it (all words, within three-word windows, whole three-word chunks), another example's
+explanation, and its content or function words alone. In distribution the target makes no difference:
+all conditions are within 0.4 points of each other on SNLI test and on SNLI-hard, so there is no
+benefit for a shuffle to remove. On challenge sets it does make a difference. Students trained on
+locally scrambled explanations become less sensitive to the word order of their input (shuffling the
+hypothesis changes 16.6\% of their predictions against 20.6\% for the label-only baseline, an effect
+that held in ten of ten seeds) and lose about one AUC point on the HANS lexical-overlap heuristic,
+mostly on passive sentences. Reordering intact chunks changes far less, content words alone give the
+highest Breaking NLI and the lowest HANS scores, and an unrelated fluent explanation changes nothing.
+The order effects need enough training on the target: after 96 updates on a smaller training set none
+is present. In this setting, an explanation placed after the label works less as transferred reasoning
+than as an auxiliary text whose form the student gradually picks up.
+\end{abstract}

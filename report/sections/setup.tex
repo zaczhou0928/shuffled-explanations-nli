@@ -1,0 +1,77 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Training data.}
+We use the e-SNLI training pairs \citep{camburu2018esnli} with the chain-of-thought explanations that
+\citet{hsieh2023distilling} obtained from PaLM and released with their code. The teacher's label agrees
+with the gold label on 70.4\% of the 549,367 training pairs. We keep a pair only if (i) the teacher's
+label is correct, (ii) the pair is not a duplicate, (iii) neither its premise nor its hypothesis occurs
+in SNLI dev, SNLI test, SNLI-hard or Breaking NLI, and (iv) its explanation is a single line of 6--40
+words with at least two content and two function words, so that every target in
+Table~\ref{tab:conditions} is defined. Step (iii) matters because Breaking NLI premises are taken from
+the SNLI training set. From the 329,958 remaining pairs we sample 2,000 per label with a fixed seed,
+which gives 6,000 training examples shared by all conditions. Explanations average 10.4 words.
+
+\paragraph{Model and training.}
+The student is Qwen3-0.6B-Base \citep{yang2025qwen3}, a 0.6B-parameter pretrained (not
+instruction-tuned) causal language model, adapted with LoRA \citep{hu2022lora} of rank 16
+($\alpha=32$, dropout 0.05) on all attention and MLP projection matrices. We train for 3 epochs
+(564 steps) with batch size 32, AdamW, 6\% linear warm-up followed by linear decay, gradient clipping
+at 1.0, and bfloat16 autocast. The learning rate was chosen from
+$\{1,2,5\}\times10^{-4}$ by SNLI dev accuracy of the label-only baseline \cA, so that tuning cannot favor
+the explanation conditions; the selected value, \lrchoice, is used for every run. All eight conditions
+are trained with the same five seeds. For a given seed, every condition starts from the same LoRA
+initialization and sees the same batches in the same order, so conditions can be compared within seed.
+
+\paragraph{Evaluation sets.}
+\textbf{SNLI test} \citep{bowman2015snli} contains 9,824 pairs from the training distribution.
+\textbf{SNLI-hard} \citep{gururangan2018annotation} is the subset of 3,261 test pairs that a
+hypothesis-only classifier gets wrong, so annotation artifacts in the hypothesis do not reveal the
+label. \textbf{Breaking NLI} \citep{glockner2018breaking} contains 8,193 pairs in which the hypothesis
+differs from the premise by a single word or phrase and the label depends on lexical knowledge. It is
+87\% contradiction (7,164 contradiction, 982 entailment, 47 neutral), so alongside accuracy we report
+the mean of entailment and contradiction recall, which a constant prediction cannot push above 50\%.
+\textbf{HANS} \citep{mccoy2019right} contains 30,000 templated pairs that target three syntactic
+heuristics, each a special case of the previous one: \emph{lexical overlap} (the hypothesis uses only
+words from the premise), \emph{subsequence} (the hypothesis is a contiguous subsequence of the premise)
+and \emph{constituent} (the hypothesis is a complete subtree of the premise). Half of the pairs for each
+heuristic are entailed and half are not. Following \citet{mccoy2019right}, we map predicted
+\emph{neutral} and \emph{contradiction} to non-entailment.
+
+\paragraph{Metrics for HANS.}
+A model that follows a heuristic labels almost every HANS pair as entailment, which gives about 50\%
+accuracy, and small shifts in its overall tendency to say ``entailment'' move entailed and non-entailed
+accuracy in opposite directions. We therefore also report a threshold-free measure: the area under the
+ROC curve (AUC) of the model's entailment log-odds,
+$\log p(\text{ent}) - \log\,[p(\text{neu}) + p(\text{con})]$, for separating entailed from non-entailed
+pairs within a heuristic. An AUC of 50 means the model cannot tell the two apart, and a uniform shift
+in how readily the model predicts entailment does not change it.
+
+\paragraph{Bias-prone subsets of SNLI.}
+To see whether order matters more where the overlap shortcut applies, we compute for each SNLI test
+pair the fraction of hypothesis word types that also occur in the premise and split the test set into
+terciles. A pair is \emph{overlap-aligned} if the shortcut ``high overlap means entailment'' gives the
+right answer (top tercile and entailed, or bottom tercile and not entailed) and
+\emph{overlap-conflicting} if it gives the wrong one.
+
+\paragraph{Input-order probe.}
+If a student trained on scrambled explanations learns to treat text more like a bag of words, it should
+react less when its \emph{input} is scrambled. We re-score SNLI test after shuffling the words of the
+hypothesis \citep{sinha2021unnatural,pham2021order} and report the share of predictions that change,
+which we call the flip rate.
+
+\paragraph{Baselines.}
+Besides \cA, we report the untuned model with the same prompt (zero-shot) and with six in-context
+demonstrations (two per label, three random draws), and a hypothesis-only version of \cA{}
+\citep{poliak2018hypothesis}, which shows how much of SNLI can be solved without the premise after
+training on our 6,000 examples. As a reference point we also rerun the T5 recipe of
+\citet{hsieh2023distilling} on a 12.5\% sample of the training set (Appendix~\ref{app:t5}).
+
+\paragraph{Statistics.}
+We report the mean and standard deviation over five seeds. For a difference between two conditions we
+use the five within-seed differences and give their mean with a 95\% $t$-interval in brackets. With
+five seeds these intervals are wide, and we compare many pairs of conditions on many metrics without
+correcting for multiple comparisons. We therefore treat an interval that excludes zero as suggestive,
+rely on effects that are consistent across related metrics, and test four of them on five further
+seeds of \cA, \cB{} and \cC{} (\S\ref{sec:replication}). Unless stated otherwise, tables and figures
+use seeds 0--4.

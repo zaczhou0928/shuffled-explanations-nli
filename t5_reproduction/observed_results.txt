@@ -1,0 +1,13 @@
+GPU: Tesla T4
+Training examples: 68670
+Rationales with changed token order: 68637/68670
+Training seed: 42
+Shuffle seed: 20261210
+Best validation accuracy: 0.9140625
+Best checkpoint: /content/t5_esnli_shuffled_12pct_seed42_compact/checkpoints/checkpoint-10000
+C test exact-match accuracy: 8633/9824 = 87.88%
+C minus B: -1.62 percentage points
+Recall[entailment]: 2940/3368 = 87.29%
+Recall[neutral]: 2732/3219 = 84.87%
+Recall[contradiction]: 2961/3237 = 91.47%
+Predictions saved to: /content/drive/MyDrive/t5_esnli_shuffled_12pct_seed42_compact/test_predictions.csv

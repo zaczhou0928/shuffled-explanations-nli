@@ -1,0 +1,128 @@
+\section{Differences on All Metrics}
+\label{app:order}
+
+Figure~\ref{fig:vsA} gives the within-seed difference between each explanation condition and the
+label-only baseline on every metric, and Figure~\ref{fig:order} the difference between the
+intact-explanation student and each of the three shuffled-explanation students (seeds 0--4).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/vs_A.pdf}
+\caption{Difference between each explanation condition and the label-only baseline \cA, in percentage
+points: mean of the five within-seed differences with a 95\% $t$-interval.}
+\label{fig:vsA}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/order_effect.pdf}
+\caption{Order effect: \cB{} minus each shuffle condition, mean of five within-seed differences with a
+95\% $t$-interval.}
+\label{fig:order}
+\end{figure*}
+
+\section{Further Generations}
+\label{app:generations}
+
+Table~\ref{tab:generations} shows the text that seed-0 students generate after the label for three SNLI
+dev pairs. Each student reproduces the form of its
+training target: the shuffle students emit the right words in a scrambled order, \cE{} emits a list of
+content words, \cF{} a label-specific skeleton, and \cD{} a fluent sentence that has nothing to do with
+the input.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lp{0.68\columnwidth}@{}}
+\toprule
+\multicolumn{2}{@{}p{0.9\columnwidth}@{}}{\emph{A man in a blue shirt standing in front of a garage-like
+structure painted with geometric designs.} / \emph{A man is wearing a black shirt} (contradiction)} \\
+\midrule
+\cB & The man is wearing a blue shirt, not a black shirt. \\
+\cC & shirt.\ is The man wearing blue a \\
+\cCl & is The man a wearing blue shirt. \\
+\cCc & The man is shirt.\ wearing a blue \\
+\cD & The man is not a woman. \\
+\cE & man wearing blue shirt black shirt \\
+\cF & The is a \\
+\midrule
+\multicolumn{2}{@{}p{0.9\columnwidth}@{}}{\emph{Two women are embracing while holding to go packages.} /
+\emph{The men are fighting outside a deli.} (contradiction)} \\
+\midrule
+\cB & The men are not fighting, they are embracing. \\
+\cC & women The men. are not \\
+\cCl & The are women men. not The are packages to fighting. not \\
+\cCc & The men are not outside a deli. fighting outside a \\
+\cD & The man is not a woman. \\
+\cE & men fighting embrace \\
+\cF & The are not \\
+\midrule
+\multicolumn{2}{@{}p{0.9\columnwidth}@{}}{\emph{A man in a blue shirt standing in front of a garage-like
+structure painted with geometric designs.} / \emph{A man is repainting a garage} (neutral)} \\
+\midrule
+\cB & The man is not necessarily repainting the garage. \\
+\cC & garage. is The not repainting man \\
+\cCl & is The man repainting necessarily not garage. a \\
+\cCc & not repainting the garage. The man is \\
+\cD & The man is not necessarily a woman. \\
+\cE & man repainting garage \\
+\cF & The is not the \\
+\bottomrule
+\end{tabular}
+\caption{Text generated after the label by seed-0 students (greedy decoding). All students predicted
+the gold label except \cCc{} on the third pair (contradiction).}
+\label{tab:generations}
+\end{table}
+
+\section{Replication Protocol}
+\label{app:replication}
+
+After analyzing seeds 0--4 and before training any run with seeds 5--9, we recorded the following
+predictions in the file \texttt{replication\_hypotheses.md}, which is included with the code.
+\textbf{H1}: \cC{} has a lower hypothesis-shuffle flip rate than \cA. \textbf{H2}: \cC{} has a lower
+HANS lexical-overlap AUC than \cA{} (H2a), and \cB{} a higher one than \cC{} (H2b). \textbf{H3}: \cB{}
+has a higher overall HANS AUC than \cA. \textbf{H4}: \cC{} has a higher Breaking NLI E/C recall than
+\cA. Only \cA, \cB{} and \cC{} were re-run, with the same data, hyperparameters and code. The
+replication seeds are not used in any table or figure other than Table~\ref{tab:replication}.
+
+\section{Other Training Regimes}
+\label{app:regimes}
+
+Table~\ref{tab:regimes} gives the key within-seed differences in the three training regimes of
+\S\ref{sec:lowdata}, Table~\ref{tab:lowdata} the means for the two low-data regimes, and
+Table~\ref{tab:tokloss} the intact-explanation student trained with a loss averaged over all target
+tokens. After 576 updates on the 999 examples, the order effect on lexical overlap arises because
+\cB{} rises above \cA{} (87.1 against 83.9 AUC) while \cC{} stays level with it (83.6), and neither
+difference from \cA{} is resolved with three seeds. Accuracy on entailed passives is 97\% for \cA,
+94\% for \cB{} and 79\% for \cC. The flip rate of \cC{} is below that of \cA{} in two of the three
+seeds, and on SNLI test \cB{} is 0.4 points below \cA.
+
+\begin{table*}[t]
+\centering
+\small
+\input{tables/regimes}
+\caption{Key within-seed differences (points, with 95\% intervals) in three training regimes. The middle
+column uses a 999-example subset of the training set for the same three epochs; the right column trains
+on the same 999 examples for 18 epochs, which matches the number of updates of the main experiments.}
+\label{tab:regimes}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\input{tables/lowdata}
+\caption{Training on a 999-example subset for 3 epochs (upper block, five seeds) and for 18 epochs (lower
+block, three seeds): mean $\pm$ standard deviation. ``Flip rate'' is the share of SNLI test predictions
+changed by shuffling the hypothesis.}
+\label{tab:lowdata}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\input{tables/tokloss}
+\caption{Segment-normalized loss (\cB) against a single average over all target tokens, seeds 0--2 of
+the main regime.}
+\label{tab:tokloss}
+\end{table*}
+

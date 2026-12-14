@@ -1,0 +1,66 @@
+{
+  "snli_hard_n": 3261,
+  "snli_hard_found_in_snli_test": 3228,
+  "n_snli_dev": 9842,
+  "labels_snli_dev": {
+    "0": 3329,
+    "1": 3235,
+    "2": 3278
+  },
+  "n_snli_test": 9824,
+  "labels_snli_test": {
+    "0": 3368,
+    "1": 3219,
+    "2": 3237
+  },
+  "n_snli_hard": 3261,
+  "labels_snli_hard": {
+    "0": 1058,
+    "1": 1068,
+    "2": 1135
+  },
+  "n_breaking_nli": 8193,
+  "labels_breaking_nli": {
+    "0": 982,
+    "1": 47,
+    "2": 7164
+  },
+  "n_hans": 30000,
+  "labels_hans": {
+    "0": 15000,
+    "1": 15000
+  },
+  "n_snli_test_hypshuf": 9824,
+  "labels_snli_test_hypshuf": {
+    "0": 3368,
+    "1": 3219,
+    "2": 3237
+  },
+  "n_snli_test_bothshuf": 9824,
+  "labels_snli_test_bothshuf": {
+    "0": 3368,
+    "1": 3219,
+    "2": 3237
+  },
+  "n_esnli_train": 549367,
+  "n_palm_outputs": 549367,
+  "teacher_accuracy_on_train": 0.7043,
+  "dropped": {
+    "teacher_wrong_or_unparsed": 162439,
+    "explanation_length_or_multiline": 32729,
+    "overlaps_eval_sentence": 22960,
+    "too_few_content_or_function_words": 813,
+    "duplicate_pair": 468
+  },
+  "pool_per_label": {
+    "entailment": 116803,
+    "neutral": 98295,
+    "contradiction": 114860
+  },
+  "n_train": 6000,
+  "train_expl_words_mean": 10.44,
+  "train_expl_words_min_max": [
+    6,
+    26
+  ]
+}

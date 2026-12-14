@@ -1,0 +1,92 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 56279.89it/s]
+base {'intact': 1.038, 'shuffled': 6.285, 'local': 5.669, 'chunk': 3.857, 'mismatch': 3.502}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|          | 3/310 [00:00<00:21, 14.30it/s]Loading weights:   2%|▏         | 5/310 [00:00<00:23, 13.17it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 751.03it/s]
+A-n999_s0 {'intact': 1.424, 'shuffled': 6.609, 'local': 5.99, 'chunk': 4.18, 'mismatch': 3.837}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|          | 3/310 [00:00<00:16, 18.97it/s]Loading weights:   2%|▏         | 5/310 [00:00<00:17, 17.89it/s]Loading weights:   3%|▎         | 8/310 [00:00<00:14, 20.47it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 759.75it/s]
+A-n999_s1 {'intact': 1.348, 'shuffled': 6.574, 'local': 5.964, 'chunk': 4.15, 'mismatch': 3.784}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/310 [00:00<00:20, 15.21it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:20, 14.79it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 758.88it/s]
+A-n999_s2 {'intact': 1.571, 'shuffled': 6.956, 'local': 6.341, 'chunk': 4.608, 'mismatch': 3.886}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|          | 3/310 [00:00<00:13, 22.05it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:21, 14.34it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 772.18it/s]
+A-n999e18_s0 {'intact': 1.931, 'shuffled': 7.472, 'local': 6.761, 'chunk': 4.973, 'mismatch': 4.299}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/310 [00:00<00:09, 33.11it/s]Loading weights:   3%|▎         | 8/310 [00:00<00:08, 34.85it/s]Loading weights:   4%|▍         | 12/310 [00:00<00:10, 29.02it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 769.88it/s]
+A-n999e18_s1 {'intact': 1.554, 'shuffled': 6.986, 'local': 6.301, 'chunk': 4.427, 'mismatch': 3.972}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|          | 3/310 [00:00<00:10, 29.12it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:11, 25.54it/s]Loading weights:   3%|▎         | 10/310 [00:00<00:12, 23.57it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 743.49it/s]
+A-n999e18_s2 {'intact': 1.756, 'shuffled': 7.182, 'local': 6.502, 'chunk': 4.65, 'mismatch': 4.148}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/310 [00:00<00:05, 57.28it/s]Loading weights:   4%|▍         | 13/310 [00:00<00:10, 29.46it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 753.04it/s]
+A_s0 {'intact': 1.473, 'shuffled': 6.667, 'local': 6.06, 'chunk': 4.195, 'mismatch': 3.851}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:08, 36.28it/s]Loading weights:   4%|▎         | 11/310 [00:00<00:07, 38.40it/s]Loading weights:   5%|▍         | 15/310 [00:00<00:08, 35.54it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 737.71it/s]
+A_s1 {'intact': 1.725, 'shuffled': 7.11, 'local': 6.478, 'chunk': 4.59, 'mismatch': 4.008}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/310 [00:00<00:10, 30.07it/s]Loading weights:   3%|▎         | 8/310 [00:00<00:09, 30.75it/s]Loading weights:   4%|▍         | 12/310 [00:00<00:10, 28.98it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 749.74it/s]
+A_s2 {'intact': 1.56, 'shuffled': 6.759, 'local': 6.111, 'chunk': 4.274, 'mismatch': 3.849}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:06, 43.63it/s]Loading weights:   4%|▎         | 11/310 [00:00<00:11, 25.60it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 758.69it/s]
+B-n999_s0 {'intact': 0.528, 'shuffled': 7.372, 'local': 6.587, 'chunk': 4.351, 'mismatch': 3.639}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/310 [00:00<00:06, 46.50it/s]Loading weights:   4%|▍         | 12/310 [00:00<00:11, 26.87it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 740.67it/s]
+B-n999_s1 {'intact': 0.52, 'shuffled': 7.463, 'local': 6.679, 'chunk': 4.406, 'mismatch': 3.662}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|          | 3/310 [00:00<00:11, 26.08it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:13, 21.76it/s]Loading weights:   3%|▎         | 9/310 [00:00<00:13, 21.79it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 751.85it/s]
+B-n999_s2 {'intact': 0.518, 'shuffled': 7.474, 'local': 6.701, 'chunk': 4.425, 'mismatch': 3.668}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:05, 57.41it/s]Loading weights:   4%|▍         | 12/310 [00:00<00:11, 26.91it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 746.18it/s]
+B-n999e18_s0 {'intact': 1.333, 'shuffled': 15.222, 'local': 14.134, 'chunk': 10.092, 'mismatch': 7.228}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   3%|▎         | 9/310 [00:00<00:03, 84.50it/s]Loading weights:   6%|▌         | 18/310 [00:00<00:06, 46.53it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 846.30it/s]
+B-n999e18_s1 {'intact': 1.339, 'shuffled': 15.744, 'local': 14.488, 'chunk': 10.304, 'mismatch': 7.178}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   4%|▍         | 12/310 [00:00<00:06, 44.53it/s]Loading weights:   5%|▌         | 17/310 [00:00<00:07, 41.40it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 756.98it/s]
+B-n999e18_s2 {'intact': 1.322, 'shuffled': 15.638, 'local': 14.228, 'chunk': 10.239, 'mismatch': 7.258}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/310 [00:00<00:05, 58.98it/s]Loading weights:   4%|▍         | 13/310 [00:00<00:07, 37.38it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 933.06it/s]
+B_s0 {'intact': 0.406, 'shuffled': 8.827, 'local': 8.027, 'chunk': 5.42, 'mismatch': 3.94}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|          | 3/310 [00:00<00:19, 15.58it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:20, 14.67it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 755.15it/s]
+B_s1 {'intact': 0.409, 'shuffled': 8.809, 'local': 8.034, 'chunk': 5.34, 'mismatch': 3.884}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   3%|▎         | 9/310 [00:00<00:05, 54.37it/s]Loading weights:   5%|▍         | 15/310 [00:00<00:08, 34.85it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 760.56it/s]
+B_s2 {'intact': 0.406, 'shuffled': 8.823, 'local': 7.993, 'chunk': 5.419, 'mismatch': 3.909}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/310 [00:00<00:15, 19.90it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:21, 14.18it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 767.85it/s]
+C-n999_s0 {'intact': 1.697, 'shuffled': 3.091, 'local': 2.889, 'chunk': 2.419, 'mismatch': 4.406}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|          | 3/310 [00:00<00:10, 28.64it/s]Loading weights:   2%|▏         | 7/310 [00:00<00:11, 25.86it/s]Loading weights:   4%|▍         | 13/310 [00:00<00:08, 33.49it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 747.37it/s]
+C-n999_s1 {'intact': 1.656, 'shuffled': 3.057, 'local': 2.84, 'chunk': 2.365, 'mismatch': 4.471}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|          | 3/310 [00:00<00:10, 29.83it/s]Loading weights:   2%|▏         | 7/310 [00:00<00:09, 33.07it/s]Loading weights:   4%|▎         | 11/310 [00:00<00:11, 25.99it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 756.55it/s]
+C-n999_s2 {'intact': 1.68, 'shuffled': 3.075, 'local': 2.861, 'chunk': 2.41, 'mismatch': 4.41}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/310 [00:00<00:09, 33.33it/s]Loading weights:   3%|▎         | 8/310 [00:00<00:08, 34.34it/s]Loading weights:   4%|▍         | 12/310 [00:00<00:10, 29.11it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 764.80it/s]
+C-n999e18_s0 {'intact': 2.513, 'shuffled': 4.264, 'local': 4.177, 'chunk': 3.707, 'mismatch': 6.316}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:09, 33.14it/s]Loading weights:   3%|▎         | 10/310 [00:00<00:10, 28.30it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 806.07it/s]
+C-n999e18_s1 {'intact': 2.732, 'shuffled': 4.328, 'local': 4.241, 'chunk': 3.759, 'mismatch': 6.116}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/310 [00:00<00:11, 27.39it/s]Loading weights:   2%|▏         | 7/310 [00:00<00:11, 26.19it/s]Loading weights:   3%|▎         | 10/310 [00:00<00:11, 25.39it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 788.20it/s]
+C-n999e18_s2 {'intact': 2.78, 'shuffled': 4.363, 'local': 4.218, 'chunk': 3.824, 'mismatch': 6.169}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:10, 27.70it/s]Loading weights:   3%|▎         | 9/310 [00:00<00:11, 27.06it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 742.13it/s]
+C_s0 {'intact': 1.806, 'shuffled': 2.484, 'local': 2.313, 'chunk': 2.205, 'mismatch': 4.688}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:05, 57.94it/s]Loading weights:   4%|▍         | 12/310 [00:00<00:10, 27.16it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 753.12it/s]
+C_s1 {'intact': 1.839, 'shuffled': 2.472, 'local': 2.32, 'chunk': 2.189, 'mismatch': 4.691}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|          | 3/310 [00:00<00:16, 18.81it/s]Loading weights:   2%|▏         | 5/310 [00:00<00:15, 19.36it/s]Loading weights:   2%|▏         | 7/310 [00:00<00:18, 16.49it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 752.96it/s]
+C_s2 {'intact': 1.826, 'shuffled': 2.472, 'local': 2.312, 'chunk': 2.191, 'mismatch': 4.615}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   3%|▎         | 10/310 [00:00<00:12, 24.72it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 757.03it/s]
+Cchunk_s0 {'intact': 0.922, 'shuffled': 4.853, 'local': 4.589, 'chunk': 1.249, 'mismatch': 3.928}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/310 [00:00<00:07, 38.41it/s]Loading weights:   4%|▎         | 11/310 [00:00<00:11, 27.15it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 800.12it/s]
+Cchunk_s1 {'intact': 0.922, 'shuffled': 4.869, 'local': 4.615, 'chunk': 1.244, 'mismatch': 3.954}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:05, 55.30it/s]Loading weights:   4%|▍         | 12/310 [00:00<00:09, 29.94it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 748.45it/s]
+Cchunk_s2 {'intact': 0.92, 'shuffled': 4.912, 'local': 4.655, 'chunk': 1.239, 'mismatch': 3.88}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|          | 3/310 [00:00<00:14, 21.70it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:15, 19.53it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1007.76it/s]
+Clocal_s0 {'intact': 1.518, 'shuffled': 3.738, 'local': 1.635, 'chunk': 3.379, 'mismatch': 4.486}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/310 [00:00<00:15, 20.21it/s]Loading weights:   3%|▎         | 8/310 [00:00<00:15, 19.66it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 756.24it/s]
+Clocal_s1 {'intact': 1.508, 'shuffled': 3.85, 'local': 1.631, 'chunk': 3.467, 'mismatch': 4.476}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/310 [00:00<00:06, 50.17it/s]Loading weights:   4%|▍         | 13/310 [00:00<00:09, 29.92it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 754.05it/s]
+Clocal_s2 {'intact': 1.518, 'shuffled': 3.865, 'local': 1.634, 'chunk': 3.526, 'mismatch': 4.553}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|          | 2/310 [00:00<00:54,  5.62it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 754.00it/s]
+D-n999_s0 {'intact': 1.5, 'shuffled': 7.615, 'local': 6.994, 'chunk': 4.762, 'mismatch': 2.275}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   1%|          | 2/310 [00:00<00:22, 13.76it/s]Loading weights:   1%|▏         | 4/310 [00:00<00:21, 14.45it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:18, 16.25it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 757.29it/s]
+D-n999_s1 {'intact': 1.521, 'shuffled': 7.791, 'local': 7.147, 'chunk': 4.926, 'mismatch': 2.276}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/310 [00:00<00:06, 44.26it/s]Loading weights:   4%|▎         | 11/310 [00:00<00:11, 25.95it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 701.13it/s]
+D-n999_s2 {'intact': 1.443, 'shuffled': 7.656, 'local': 7.027, 'chunk': 4.797, 'mismatch': 2.283}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   3%|▎         | 8/310 [00:00<00:05, 53.33it/s]Loading weights:   5%|▌         | 17/310 [00:00<00:04, 62.65it/s]Loading weights:  24%|██▍       | 74/310 [00:00<00:00, 243.56it/s]Loading weights:  33%|███▎      | 101/310 [00:00<00:01, 188.93it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 517.43it/s]
+D_s0 {'intact': 1.583, 'shuffled': 8.238, 'local': 7.61, 'chunk': 5.286, 'mismatch': 2.125}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   4%|▎         | 11/310 [00:00<00:02, 104.12it/s]Loading weights:  10%|█         | 32/310 [00:00<00:01, 149.64it/s]Loading weights:  16%|█▌        | 49/310 [00:00<00:02, 130.49it/s]Loading weights:  23%|██▎       | 72/310 [00:00<00:01, 157.83it/s]Loading weights:  33%|███▎      | 101/310 [00:00<00:01, 192.69it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 507.40it/s]
+D_s1 {'intact': 1.579, 'shuffled': 8.196, 'local': 7.557, 'chunk': 5.231, 'mismatch': 2.124}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   7%|▋         | 23/310 [00:00<00:01, 193.97it/s]Loading weights:  17%|█▋        | 54/310 [00:00<00:01, 247.21it/s]Loading weights:  26%|██▌       | 81/310 [00:00<00:00, 243.36it/s]Loading weights:  34%|███▍      | 106/310 [00:00<00:01, 186.72it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 552.59it/s]
+D_s2 {'intact': 1.603, 'shuffled': 8.269, 'local': 7.646, 'chunk': 5.298, 'mismatch': 2.125}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  10%|█         | 31/310 [00:00<00:01, 269.49it/s]Loading weights:  19%|█▊        | 58/310 [00:00<00:01, 247.74it/s]Loading weights:  27%|██▋       | 83/310 [00:00<00:01, 193.13it/s]Loading weights:  34%|███▎      | 104/310 [00:00<00:01, 179.83it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 550.54it/s]
+E_s0 {'intact': 5.206, 'shuffled': 8.819, 'local': 8.284, 'chunk': 7.151, 'mismatch': 7.703}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   7%|▋         | 22/310 [00:00<00:01, 200.79it/s]Loading weights:  17%|█▋        | 53/310 [00:00<00:01, 251.79it/s]Loading weights:  25%|██▌       | 79/310 [00:00<00:01, 226.65it/s]Loading weights:  33%|███▎      | 102/310 [00:00<00:00, 214.05it/s]Loading weights:  43%|████▎     | 133/310 [00:00<00:00, 237.39it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 523.83it/s]
+E_s1 {'intact': 5.327, 'shuffled': 8.784, 'local': 8.282, 'chunk': 7.232, 'mismatch': 7.772}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   7%|▋         | 23/310 [00:00<00:01, 209.96it/s]Loading weights:  17%|█▋        | 54/310 [00:00<00:00, 262.53it/s]Loading weights:  32%|███▏      | 100/310 [00:00<00:00, 333.06it/s]Loading weights:  43%|████▎     | 134/310 [00:00<00:00, 239.35it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 551.76it/s]
+E_s2 {'intact': 5.323, 'shuffled': 8.911, 'local': 8.355, 'chunk': 7.326, 'mismatch': 7.744}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  11%|█         | 34/310 [00:00<00:00, 304.88it/s]Loading weights:  21%|██        | 65/310 [00:00<00:00, 281.92it/s]Loading weights:  30%|███       | 94/310 [00:00<00:01, 183.16it/s]Loading weights:  60%|█████▉    | 185/310 [00:00<00:00, 386.29it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 547.95it/s]
+F_s0 {'intact': 4.171, 'shuffled': 9.301, 'local': 8.689, 'chunk': 7.005, 'mismatch': 6.39}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 40/310 [00:00<00:01, 226.25it/s]Loading weights:  20%|██        | 63/310 [00:00<00:01, 185.05it/s]Loading weights:  27%|██▋       | 85/310 [00:00<00:01, 190.30it/s]Loading weights:  34%|███▍      | 105/310 [00:00<00:01, 176.38it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 536.27it/s]
+F_s1 {'intact': 4.152, 'shuffled': 9.325, 'local': 8.729, 'chunk': 7.012, 'mismatch': 6.216}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   8%|▊         | 26/310 [00:00<00:01, 252.35it/s]Loading weights:  17%|█▋        | 52/310 [00:00<00:01, 188.35it/s]Loading weights:  23%|██▎       | 72/310 [00:00<00:01, 180.94it/s]Loading weights:  29%|██▉       | 91/310 [00:00<00:01, 153.73it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 508.76it/s]
+F_s2 {'intact': 4.113, 'shuffled': 9.416, 'local': 8.781, 'chunk': 7.093, 'mismatch': 6.308}

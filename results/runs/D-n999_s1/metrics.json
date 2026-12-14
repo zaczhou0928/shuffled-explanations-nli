@@ -1,0 +1,56 @@
+{
+ "cond": "D",
+ "seed": 1,
+ "lr": 0.0001,
+ "epochs": 3,
+ "bs": 32,
+ "n_train": 999,
+ "lam": 1.0,
+ "rank": 16,
+ "hyp_only": false,
+ "loss_mode": "segment",
+ "model": "Qwen/Qwen3-0.6B-Base",
+ "example_target": "The kid is not a man. The float is not a pool. The snow is not water.",
+ "mean_expl_tokens": 16.075075075075077,
+ "train_seconds": 15.8,
+ "steps": 96,
+ "loss_curve": [
+  [
+   20,
+   0.7574,
+   2.2042
+  ],
+  [
+   40,
+   0.1496,
+   1.7868
+  ],
+  [
+   60,
+   0.2756,
+   1.8374
+  ],
+  [
+   80,
+   0.0119,
+   1.7332
+  ],
+  [
+   96,
+   0.2709,
+   1.6902
+  ]
+ ],
+ "acc": {
+  "snli_dev": 0.8626,
+  "snli_test": 0.8605,
+  "snli_hard": 0.7528,
+  "breaking_nli": 0.8402,
+  "hans": 0.5931,
+  "snli_test_hypshuf": 0.7124,
+  "snli_test_bothshuf": 0.6941
+ },
+ "eval_seconds": 92.2,
+ "peak_gpu_gb": 8.68,
+ "peak_gpu_reserved_gb": 14.63
+}

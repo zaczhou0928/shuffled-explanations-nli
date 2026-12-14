@@ -1,0 +1,104 @@
+\section{Implementation Details}
+\label{app:details}
+
+\paragraph{Data filtering.}
+Table~\ref{tab:filter} lists how many of the 549,367 e-SNLI training pairs each filter removes; filters
+are applied in the order shown. The 6,000 training pairs are a label-balanced random sample of what
+remains.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lr}
+\toprule
+Filter & Pairs removed \\
+\midrule
+Teacher label wrong or unparsable & 162,439 \\
+Duplicate premise--hypothesis pair & 468 \\
+Sentence occurs in an evaluation set & 22,960 \\
+Explanation not one line of 6--40 words & 32,729 \\
+Fewer than two content or function words & 813 \\
+\midrule
+Remaining & 329,958 \\
+\bottomrule
+\end{tabular}
+\caption{Filters applied to the e-SNLI training set.}
+\label{tab:filter}
+\end{table}
+
+\paragraph{Perturbations.}
+Table~\ref{tab:perturb} gives what each target preserves relative to the intact explanation.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/perturb}
+\caption{What each target preserves relative to the intact explanation, averaged over the 6,000 training
+examples: length in words, fraction of the original words and of the original adjacent word pairs that
+survive, and the mean distance a word moves.}
+\label{tab:perturb}
+\end{table}
+
+\paragraph{SNLI-hard.}
+The official host of the SNLI-hard file was unreachable when we ran our experiments, so we used a public
+mirror with the expected 3,261 pairs and checked it against SNLI test: 3,228 pairs match a test pair and
+its gold label exactly after whitespace and case normalization. We report results on all 3,261.
+
+\paragraph{Scoring.}
+The three label words begin with distinct tokens in the Qwen3 vocabulary. A prediction is the label
+whose first token has the highest log-probability at the position after ``Answer:''. We store these
+three log-probabilities for every evaluation example and every run, and compute all metrics from them.
+
+\paragraph{Loss computation.}
+Only label and explanation positions carry a loss, so the output layer is applied only at those
+positions. Batches are formed from examples of similar prompt length. Because the grouping uses the
+prompt only, a given seed yields identical batches in every condition.
+
+\paragraph{Unit tests.}
+The perturbation code is covered by tests that check, over many random draws, that each shuffle keeps
+the exact multiset of words and changes the order, that \cCl{} keeps every word inside its window, that
+\cCc{} keeps every chunk contiguous, that \cE{} and \cF{} partition the explanation, and that \cD{}
+always assigns an explanation with the same label from a different premise.
+
+\paragraph{Compute.}
+All runs used one RTX 4080 SUPER (16\,GB). A run takes two to eight minutes including evaluation; the
+full study is \nruns{} training runs (3 for tuning, 40 main, 15 replication, 29 low-data, 3 hypothesis-only and
+3 with the token-average loss), about five GPU-hours.
+
+\section{HANS by Subcase}
+\label{app:subcases}
+
+Table~\ref{tab:subcases} gives accuracy on each of the 30 HANS subcases. Subcase names starting with
+\texttt{l}, \texttt{s}, \texttt{c} belong to the lexical overlap, subsequence and constituent heuristics;
+the second letter is \texttt{e} for entailed and \texttt{n} for non-entailed.
+
+\begin{table*}[t]
+\centering
+\small
+\input{tables/hans_subcases}
+\caption{Accuracy (\%) on every HANS subcase, mean of five seeds.}
+\label{tab:subcases}
+\end{table*}
+
+\section{SNLI Test by Lexical Overlap}
+\label{app:strata}
+
+Table~\ref{tab:strata} gives accuracy on the subsets of SNLI test defined in \S\ref{sec:setup}. The
+tercile boundaries of the overlap fraction are 0.33 and 0.56; 2,162 pairs are overlap-conflicting and
+4,796 are overlap-aligned. No condition differs from \cA{} by more than 0.6 points on any subset.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/strata}
+\caption{Accuracy (\%) on subsets of SNLI test, mean and standard deviation over five seeds. ``High''
+and ``Low'' are the top and bottom terciles of hypothesis--premise word overlap; a pair is aligned if
+the heuristic ``high overlap means entailment'' gives the right label and conflicting otherwise. Easy and
+hard parts are the SNLI test pairs outside and inside SNLI-hard (the 3,228 SNLI-hard pairs that we could match to a test pair).}
+\label{tab:strata}
+\end{table*}
+
+\input{sections/appendix_extra}

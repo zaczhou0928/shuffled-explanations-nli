@@ -1,0 +1,56 @@
+{
+ "cond": "C",
+ "seed": 1,
+ "lr": 0.0001,
+ "epochs": 3,
+ "bs": 32,
+ "n_train": 999,
+ "lam": 1.0,
+ "rank": 16,
+ "hyp_only": false,
+ "loss_mode": "segment",
+ "model": "Qwen/Qwen3-0.6B-Base",
+ "example_target": "leaving be they If the time. building, they building cannot the at are entering same the",
+ "mean_expl_tokens": 16.075075075075077,
+ "train_seconds": 16.0,
+ "steps": 96,
+ "loss_curve": [
+  [
+   20,
+   0.6794,
+   3.1469
+  ],
+  [
+   40,
+   0.0369,
+   2.5632
+  ],
+  [
+   60,
+   0.3564,
+   2.7865
+  ],
+  [
+   80,
+   0.0132,
+   2.2473
+  ],
+  [
+   96,
+   0.2195,
+   2.5025
+  ]
+ ],
+ "acc": {
+  "snli_dev": 0.8629,
+  "snli_test": 0.8627,
+  "snli_hard": 0.7593,
+  "breaking_nli": 0.8299,
+  "hans": 0.5884,
+  "snli_test_hypshuf": 0.7036,
+  "snli_test_bothshuf": 0.6382
+ },
+ "eval_seconds": 102.0,
+ "peak_gpu_gb": 8.68,
+ "peak_gpu_reserved_gb": 14.99
+}

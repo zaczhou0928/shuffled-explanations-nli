@@ -1,0 +1,69 @@
+\section{Reference Run in the Original T5 Setting}
+\label{app:t5}
+
+To place our in-distribution results next to the recipe that the explanations were released with, the
+second author reran the task-prefix training of \citet{hsieh2023distilling} with their released code.
+T5~v1.1 Base is fine-tuned in full on a random 12.5\% of the e-SNLI training pairs (68,670) with gold
+labels and the PaLM rationales. In this recipe the model learns two tasks from the same input,
+predicting the label and generating the rationale, each with weight 0.5, so the rationale is the
+target of a second task and not a continuation of the label. We compare the answer-only baseline
+(\cA), the intact rationale (\cB) and a rationale whose subword tokens are permuted (\cC), as in
+\citet{wadhwa2024mysteries}; the permutation is drawn once per example and changes the order in 68,637
+of the 68,670 rationales. The shuffled run trains for 10,000 updates at an effective batch size of 64
+(about nine passes over the data) with learning rate $5\times10^{-5}$ on a Colab T4 GPU, and its
+checkpoint is selected on 512 held-out validation pairs. Its wrapper around the upstream trainer is in
+the folder \texttt{t5\_reproduction} of the code package.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Target & Correct & Acc. & Diff.\ from \cA \\
+\midrule
+\cA{} (answer only) & 8,622 & 87.76 & -- \\
+\cB{} (intact) & 8,792 & 89.50 & $+1.73$ $[0.84, 2.62]$ \\
+\cC{} (shuffled) & 8,633 & 87.88 & $+0.11$ $[-0.80, 1.03]$ \\
+\bottomrule
+\end{tabular}
+\caption{T5~v1.1 Base with the task-prefix recipe of \citet{hsieh2023distilling} on 68,670 e-SNLI
+pairs, one seed: correct predictions out of the 9,824 SNLI test pairs and accuracy (\%). Intervals are
+95\% normal intervals for the sampling of test pairs.}
+\label{tab:t5}
+\end{table*}
+
+Table~\ref{tab:t5} gives the result. The intact rationale is 1.7 points above the answer-only
+baseline, close to the gain that \citet{hsieh2023distilling} report on the full training set (88.4\%
+to 89.5\%), and the shuffled rationale is 0.1 points above it. The answer-only T5 is level with our
+\cA{} (87.7\%), which was trained on 6,000 pairs.
+
+Table~\ref{tab:t5setup} lists how this run differs from the main experiments. Because it changes the
+student, the format, the amount of data and the unit of the shuffle together, and has one seed, we use
+it as a reference point and not as part of the controlled comparison in \S\ref{sec:results}.
+Evaluating T5 students of this kind on the challenge sets and with the input-order probe of
+\S\ref{sec:order} is a natural extension.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lp{0.36\textwidth}p{0.36\textwidth}}
+\toprule
+ & Main experiments (\S\ref{sec:setup}) & T5 reference run \\
+\midrule
+Student & Qwen3-0.6B-Base, decoder only, LoRA rank 16 & T5~v1.1 Base, encoder--decoder, all parameters \\
+Format & one sequence, explanation after the label & two tasks with task prefixes: input to label, input to rationale \\
+Loss & label term plus explanation term, each a mean over its tokens & 0.5 label loss plus 0.5 rationale loss \\
+Training pairs & 6,000, label-balanced, teacher label correct, filtered & 68,670, a random 12.5\% of the training set \\
+Updates & 564 at batch size 32 (3 epochs) & 10,000 at effective batch size 64 (about 9 epochs) \\
+Learning rate & $1\times10^{-4}$ & $5\times10^{-5}$ \\
+Shuffle unit & whitespace words & subword tokens \\
+Targets & \cA, \cB, \cC, \cCl, \cCc, \cD, \cE, \cF & \cA, \cB, \cC \\
+Seeds & 5 (10 for \cA, \cB, \cC) & 1 \\
+Evaluation & SNLI test, SNLI-hard, Breaking NLI, HANS, input-order probe & SNLI test \\
+Prediction & highest-scoring label word after ``Answer:'' & generated string, exact match \\
+\bottomrule
+\end{tabular}
+\caption{The main experiments and the T5 reference run side by side. The two share the task, the test
+set and the source of the explanations.}
+\label{tab:t5setup}
+\end{table*}

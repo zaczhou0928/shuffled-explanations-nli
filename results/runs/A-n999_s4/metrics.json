@@ -1,0 +1,56 @@
+{
+ "cond": "A",
+ "seed": 4,
+ "lr": 0.0001,
+ "epochs": 3,
+ "bs": 32,
+ "n_train": 999,
+ "lam": 1.0,
+ "rank": 16,
+ "hyp_only": false,
+ "loss_mode": "segment",
+ "model": "Qwen/Qwen3-0.6B-Base",
+ "example_target": null,
+ "mean_expl_tokens": 0.0,
+ "train_seconds": 13.4,
+ "steps": 96,
+ "loss_curve": [
+  [
+   20,
+   0.7347,
+   0.0
+  ],
+  [
+   40,
+   0.1895,
+   0.0
+  ],
+  [
+   60,
+   0.7333,
+   0.0
+  ],
+  [
+   80,
+   0.0821,
+   0.0
+  ],
+  [
+   96,
+   0.0618,
+   0.0
+  ]
+ ],
+ "acc": {
+  "snli_dev": 0.8657,
+  "snli_test": 0.8621,
+  "snli_hard": 0.7574,
+  "breaking_nli": 0.7659,
+  "hans": 0.6054,
+  "snli_test_hypshuf": 0.7042,
+  "snli_test_bothshuf": 0.6978
+ },
+ "eval_seconds": 88.4,
+ "peak_gpu_gb": 7.41,
+ "peak_gpu_reserved_gb": 14.15
+}

@@ -1,0 +1,56 @@
+{
+ "cond": "D",
+ "seed": 0,
+ "lr": 0.0001,
+ "epochs": 3,
+ "bs": 32,
+ "n_train": 999,
+ "lam": 1.0,
+ "rank": 16,
+ "hyp_only": false,
+ "loss_mode": "segment",
+ "model": "Qwen/Qwen3-0.6B-Base",
+ "example_target": "If some staff members have yellow shirts, then some staff members do not have yellow shirts.",
+ "mean_expl_tokens": 16.075075075075077,
+ "train_seconds": 15.6,
+ "steps": 96,
+ "loss_curve": [
+  [
+   20,
+   0.5398,
+   2.1157
+  ],
+  [
+   40,
+   0.6734,
+   1.7253
+  ],
+  [
+   60,
+   0.0909,
+   1.7647
+  ],
+  [
+   80,
+   0.3017,
+   1.6217
+  ],
+  [
+   96,
+   0.2419,
+   1.6669
+  ]
+ ],
+ "acc": {
+  "snli_dev": 0.8649,
+  "snli_test": 0.8645,
+  "snli_hard": 0.762,
+  "breaking_nli": 0.8042,
+  "hans": 0.5706,
+  "snli_test_hypshuf": 0.7098,
+  "snli_test_bothshuf": 0.6941
+ },
+ "eval_seconds": 88.1,
+ "peak_gpu_gb": 8.71,
+ "peak_gpu_reserved_gb": 13.15
+}
